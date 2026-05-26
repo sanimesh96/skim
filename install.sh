@@ -7,7 +7,6 @@ set -euo pipefail
 AGENT_DIR="${HOME}/.claude/agents"
 SRC="agents/inbox-triage.md"
 DEST="${AGENT_DIR}/inbox-triage.md"
-LEGACY="${AGENT_DIR}/gmail-drafter.md"
 
 if [[ ! -f "${SRC}" ]]; then
   echo "Error: ${SRC} not found. Run this script from the repo root." >&2
@@ -15,12 +14,6 @@ if [[ ! -f "${SRC}" ]]; then
 fi
 
 mkdir -p "${AGENT_DIR}"
-
-# Clean up the v1 agent if present
-if [[ -f "${LEGACY}" ]]; then
-  echo "Removing legacy gmail-drafter agent..."
-  rm "${LEGACY}"
-fi
 
 if [[ -f "${DEST}" ]]; then
   echo "An existing inbox-triage agent is already installed at:"
