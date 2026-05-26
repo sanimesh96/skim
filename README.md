@@ -44,8 +44,8 @@ No "Thank you for reaching out". No fake signature block. No invented dates or c
 ## Install
 
 ```bash
-git clone https://github.com/sanimesh96/claude-gmail-drafter.git
-cd claude-gmail-drafter
+git clone https://github.com/sanimesh96/skim.git
+cd skim
 ./install.sh
 ```
 
