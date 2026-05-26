@@ -43,13 +43,19 @@ No "Thank you for reaching out". No fake signature block. No invented dates or c
 
 ## Install
 
+One line, from anywhere — works in a fresh terminal or pasted into an LLM agent:
+
 ```bash
-git clone https://github.com/sanimesh96/skim.git
-cd skim
-./install.sh
+curl -fsSL https://raw.githubusercontent.com/sanimesh96/skim/main/install.sh | bash
 ```
 
-Restart Claude Code so it picks up the new agent.
+Or clone it if you want to fork or customize:
+
+```bash
+git clone https://github.com/sanimesh96/skim.git && cd skim && ./install.sh
+```
+
+The installer is non-interactive — it backs up any existing `~/.claude/agents/skim.md` to `skim.md.bak` and writes the new one. Restart Claude Code so it picks up the new agent.
 
 **You need:** [Claude Code](https://claude.com/claude-code), and the Gmail MCP connector enabled ([setup guide](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)).
 
