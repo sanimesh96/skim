@@ -1,48 +1,47 @@
 # claude-gmail-drafter
 
-A Claude Code subagent that triages your Gmail inbox and pre-drafts replies to the messages that actually need one. Never sends.
-
-## Why
-
-Your inbox mixes things that need attention with things that don't. A friend's question gets buried under bank alerts. A bill due next week looks like a routine receipt. A Dependabot security warning sits next to recruiter spam.
-
-`inbox-triage` reads your mail for a window you choose (default: today), groups it by what you actually need to do, and writes draft replies for messages that need a human response. You scan one digest, review pre-written drafts, and clear your inbox.
-
-You stay in control — nothing is sent, archived, labeled, or marked as read.
-
-## What you get
-
 ```
-## Inbox Digest — today (12 emails)
+Inbox Digest — today (32 emails)
 
-### 🔴 Needs your reply (2)  ← drafts created in Gmail Drafts
-- Niranjan Pradhan — "Coffee?" — Wants to meet this week. → draft saved
-- Alex Chen — "Pricing question" — Asking about marketing tier. → draft saved
+🔴 Needs your reply (2) — drafts saved to Gmail Drafts
+   Niranjan — "Coffee?"          → reply drafted
+   Alex — "Pricing question"     → reply drafted
 
-### 🟠 Action required (1)
-- ICICI Bank — Credit card expires June 26. Update before then.
+🟠 Action required (2)
+   ICICI Bank — Credit card expires Jun 26
+   GitHub — 3 Dependabot alerts on flytbase-backend
 
-### 🔵 FYI (3)
-- Vercel — 2FA enabled
-- AWS — Free tier credits used: 47%
-- GitHub — Niranjan invited you to repo X
+🔵 FYI (3) · 💰 Transactions (9) · 🗑️ Skipped marketing (16)
 
-### 💰 Transactions (4)
-- 4 bank alerts — ₹2,450, ₹890, ₹120, ₹3,400 (collapsed)
-
-### 🗑️ Skipped (2)
-2 marketing/automated emails — no summary.
-
-Drafted 2 replies. Open Gmail → Drafts to review and send.
+Drafted 2 replies. Open Gmail → Drafts.
 ```
+
+**That's your inbox in 30 seconds.** Triaged, sorted, replies pre-written.
+
+`inbox-triage` is a Claude Code subagent that reads your Gmail for a window you pick (default: today), groups it by what you actually need to do, and drafts replies to the messages that need one. It never sends, archives, or marks anything as read — drafts sit in Gmail Drafts until you hit send.
+
+## The drafts look like you wrote them
+
+Tone-matched, signed with your first name, with `[TODO: ...]` placeholders where it can't speak for you:
+
+> Yeah, sounds good! [TODO: confirm which day works for you this week] — let me know what time works on your end.
+>
+> Satwik
+
+No "Thank you for reaching out". No fake signature block. No invented dates or commitments.
+
+## What goes where
+
+| Bucket | What's in it |
+|---|---|
+| 🔴 Needs your reply | A real person asking a real question. Reply drafted. |
+| 🟠 Action required | Bills, deadlines, security alerts, PR reviews. Deadline extracted if mentioned. |
+| 🔵 FYI | Worth knowing, no action. |
+| 💰 Transactions | Bank/card alerts, collapsed to one line each. |
+| 🚨 Possible phishing | Sender mismatch + money ask. Flagged, never auto-replied. |
+| 🗑️ Skipped marketing | Counted, not summarized. |
 
 ## How to use
-
-**Prerequisites**
-- [Claude Code](https://claude.com/claude-code) installed.
-- Gmail MCP connector enabled. See Anthropic's [custom connectors guide](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
-
-**Install**
 
 ```bash
 git clone https://github.com/sanimesh96/claude-gmail-drafter.git
@@ -50,9 +49,7 @@ cd claude-gmail-drafter
 ./install.sh
 ```
 
-Restart Claude Code so it picks up the new agent.
-
-**Run**
+Restart Claude Code. Then in any session:
 
 ```
 run inbox-triage
@@ -60,6 +57,8 @@ triage my inbox for yesterday
 what's in my inbox over the last 3 days
 ```
 
+**You need:** [Claude Code](https://claude.com/claude-code), and the Gmail MCP connector enabled ([setup guide](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)).
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT.
