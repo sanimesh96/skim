@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Install inbox-triage as a user-level Claude Code subagent.
+# Install skim as a user-level Claude Code subagent.
 # Run from the repo root: ./install.sh
 
 set -euo pipefail
 
 AGENT_DIR="${HOME}/.claude/agents"
-SRC="agents/inbox-triage.md"
-DEST="${AGENT_DIR}/inbox-triage.md"
+SRC="agents/skim.md"
+DEST="${AGENT_DIR}/skim.md"
 
 if [[ ! -f "${SRC}" ]]; then
   echo "Error: ${SRC} not found. Run this script from the repo root." >&2
@@ -16,7 +16,7 @@ fi
 mkdir -p "${AGENT_DIR}"
 
 if [[ -f "${DEST}" ]]; then
-  echo "An existing inbox-triage agent is already installed at:"
+  echo "An existing skim agent is already installed at:"
   echo "  ${DEST}"
   read -r -p "Overwrite? [y/N] " reply
   if [[ ! "${reply}" =~ ^[Yy]$ ]]; then
@@ -26,13 +26,13 @@ if [[ -f "${DEST}" ]]; then
 fi
 
 cp "${SRC}" "${DEST}"
-echo "Installed inbox-triage to ${DEST}"
+echo "Installed skim to ${DEST}"
 echo ""
 echo "Next steps:"
 echo "  1. Make sure the Gmail MCP connector is enabled in Claude Code."
 echo "     See: https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp"
 echo "  2. Restart Claude Code so it picks up the new agent."
 echo "  3. In any session, ask:"
-echo "       \"run inbox-triage\""
-echo "       \"triage my inbox for yesterday\""
+echo "       \"run skim\""
+echo "       \"skim my inbox for yesterday\""
 echo "       \"what's in my inbox today\""

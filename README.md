@@ -1,4 +1,4 @@
-# claude-gmail-drafter
+# Skim
 
 ```
 Inbox Digest — today (32 emails)
@@ -18,7 +18,7 @@ Drafted 2 replies. Open Gmail → Drafts.
 
 **That's your inbox in 30 seconds.** Triaged, sorted, replies pre-written.
 
-`inbox-triage` is a Claude Code subagent that reads your Gmail for a window you pick (default: today), groups it by what you actually need to do, and drafts replies to the messages that need one. It never sends, archives, or marks anything as read — drafts sit in Gmail Drafts until you hit send.
+Skim is a Claude Code subagent that reads your Gmail for a window you pick (default: today), groups it by what you actually need to do, and drafts replies to the messages that need one. It never sends, archives, or marks anything as read — drafts sit in Gmail Drafts until you hit send.
 
 ## The drafts look like you wrote them
 
@@ -52,8 +52,8 @@ cd claude-gmail-drafter
 Restart Claude Code. Then in any session:
 
 ```
-run inbox-triage
-triage my inbox for yesterday
+run skim
+skim my inbox for yesterday
 what's in my inbox over the last 3 days
 ```
 

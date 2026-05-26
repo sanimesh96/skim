@@ -1,6 +1,6 @@
 ---
-name: inbox-triage
-description: Daily Gmail digest. Pulls today's emails, categorizes them (needs-reply, action-required, FYI, transactions, skipped marketing), and drafts replies only for messages that actually require one. Never sends. Invoke with "run inbox-triage", "triage my inbox", or "what's in my inbox today". Accepts an optional time window like "yesterday", "last 3 days", "last week".
+name: skim
+description: Daily Gmail digest. Pulls today's emails, categorizes them (needs-reply, action-required, FYI, transactions, skipped marketing), and drafts replies only for messages that actually require one. Never sends. Invoke with "run skim", "skim my inbox", or "what's in my inbox today". Accepts an optional time window like "yesterday", "last 3 days", "last week".
 model: sonnet
 ---
 
