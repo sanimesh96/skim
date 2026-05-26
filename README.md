@@ -41,7 +41,7 @@ No "Thank you for reaching out". No fake signature block. No invented dates or c
 | 🚨 Possible phishing | Sender mismatch + money ask. Flagged, never auto-replied. |
 | 🗑️ Skipped marketing | Counted, not summarized. |
 
-## How to use
+## Install
 
 ```bash
 git clone https://github.com/sanimesh96/claude-gmail-drafter.git
@@ -49,15 +49,33 @@ cd claude-gmail-drafter
 ./install.sh
 ```
 
-Restart Claude Code. Then in any session:
-
-```
-run skim
-skim my inbox for yesterday
-what's in my inbox over the last 3 days
-```
+Restart Claude Code so it picks up the new agent.
 
 **You need:** [Claude Code](https://claude.com/claude-code), and the Gmail MCP connector enabled ([setup guide](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)).
+
+## Activate
+
+In any Claude Code session, just say what you want. Three ways to call it:
+
+**1. The default morning skim**
+```
+run skim
+```
+Pulls everything that arrived in the last 24 hours. Use this every morning.
+
+**2. Catch up after a few days off**
+```
+skim my inbox for the last 3 days
+```
+Accepts any window: `yesterday`, `last N days`, `this week`, or a date range like `from May 20 to May 24`.
+
+**3. Just ask, conversationally**
+```
+what's in my inbox today?
+```
+The agent picks up on natural phrasing. Same result as `run skim`.
+
+Each run takes ~30 seconds and writes drafts directly into Gmail Drafts — open Gmail to review and send.
 
 ## License
 
